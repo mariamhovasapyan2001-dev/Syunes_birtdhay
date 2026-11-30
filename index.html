@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -47,13 +47,12 @@ body {
   max-width: 1000px;
   margin: 0 auto;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at top,
-      #ffffff 0%,
-      #e5effa 50%,
-      #fffdfa 100%
-    );
+  background: radial-gradient(
+    ellipse at top,
+    #ffffff 0%,
+    #e5effa 50%,
+    #fffdfa 100%
+  );
   box-shadow: 0 0 80px #8da6c020;
 }
 
@@ -132,7 +131,7 @@ body {
   font-size: 22px;
 }
 
-/* Թագ */
+/* Թագ և գլխավոր գրություններ */
 
 .crown {
   width: 75px;
@@ -189,7 +188,7 @@ body {
   margin-top: 22px;
 }
 
-/* Ոսկեգույն բաժանարար */
+/* Ոսկեգույն զարդանախշ */
 
 .ornament {
   display: flex;
@@ -330,7 +329,7 @@ body {
   color: #9c8966;
 }
 
-/* Հանդիպման վայր */
+/* Հանդիպման վայրը */
 
 .location {
   padding: 45px 25px;
@@ -424,9 +423,11 @@ body {
   color: #ad915d;
 }
 
-/* Վերևից թափվող արքայադուստրեր */
+/* ====================================
+   ՆՈՐ ՄՈԽՐՈՏԻԿՆԵՐԻ ԱՆԻՄԱՑԻԱ
+==================================== */
 
-#fairytale-rain {
+#princess-rain {
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -436,52 +437,69 @@ body {
 
 .falling-princess {
   position: absolute;
-  top: -90px;
+  top: -150px;
   animation: princessFall linear infinite;
-  filter: drop-shadow(0 3px 5px #8ba9c440);
-  opacity: .8;
+  will-change: transform;
 }
 
-.falling-princess svg {
+.falling-princess img {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 4px 8px rgba(119,153,192,.20)
+  );
+  animation: princessSway 5s ease-in-out infinite;
 }
 
 @keyframes princessFall {
+
   0% {
-    transform: translate3d(0,-90px,0) rotate(-12deg);
+    transform: translateY(0);
     opacity: 0;
   }
 
   10% {
-    opacity: .85;
+    opacity: .95;
   }
 
-  50% {
-    transform: translate3d(35px,55vh,0) rotate(12deg);
-  }
-
-  90% {
-    opacity: .8;
+  85% {
+    opacity: .95;
   }
 
   100% {
-    transform: translate3d(-20px,115vh,0) rotate(-10deg);
+    transform: translateY(calc(100vh + 200px));
     opacity: 0;
   }
+
 }
 
-/* Կախարդական փայլեր */
+@keyframes princessSway {
+
+  0%,100% {
+    transform: translateX(-12px) rotate(-12deg);
+  }
+
+  50% {
+    transform: translateX(12px) rotate(12deg);
+  }
+
+}
+
+/* Կախարդական ոսկեգույն փայլեր */
 
 .sparkle {
-  position: absolute;
+  position: fixed;
   color: #c5aa74;
   animation: sparkle 4s ease-in-out infinite;
   pointer-events: none;
+  z-index: 99;
+  text-shadow: 0 0 10px #ffffff;
 }
 
 @keyframes sparkle {
+
   0%,100% {
     opacity: .1;
     transform: scale(.5);
@@ -491,6 +509,7 @@ body {
     opacity: .9;
     transform: scale(1.2);
   }
+
 }
 
 /* Հեռախոսային տարբերակ */
@@ -502,7 +521,9 @@ body {
   }
 
   .hero-grid {
-    grid-template-columns: .95fr 1.05fr;
+    grid-template-columns:
+      minmax(0,.95fr)
+      minmax(0,1.05fr);
     gap: 17px;
   }
 
@@ -593,16 +614,18 @@ body {
   }
 
   .falling-princess {
-    max-width: 25px;
+    max-width: 35px;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #fairytale-rain,
+
+  #princess-rain,
   .sparkle {
     display: none;
   }
+
 }
 
 </style>
@@ -610,7 +633,9 @@ body {
 
 <body>
 
-<div id="fairytale-rain" aria-hidden="true"></div>
+<!-- Վերևից թափվող Մոխրոտիկներ -->
+
+<div id="princess-rain" aria-hidden="true"></div>
 
 <main class="invitation">
 
@@ -870,123 +895,90 @@ body {
 
 <script>
 
-/* Փոքրիկ արքայադստեր պատկեր */
+/* ====================================
+   ԳԵՂԵՑԻԿ ՄՈԽՐՈՏԻԿՆԵՐ
+==================================== */
 
-const princessSVG = `
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 64 90">
+const princessImage = "princess.png";
 
-  <!-- Մազեր -->
-  <ellipse cx="32" cy="23"
-           rx="13" ry="17"
-           fill="#d8b779"/>
+const rain = document.getElementById("princess-rain");
 
-  <!-- Դեմք -->
-  <ellipse cx="32" cy="24"
-           rx="9" ry="11"
-           fill="#ffe5d4"/>
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-  <!-- Թագ -->
-  <path d="M22 12 L20 3 L27 8 L32 0
-           L37 8 L44 3 L42 12 Z"
-        fill="#e1c17d"
-        stroke="#b99a60"
-        stroke-width=".8"/>
+const mobile = window.innerWidth <= 600;
 
-  <!-- Մազերի առջևի հատված -->
-  <path d="M23 20 Q25 7 38 14
-           Q43 17 41 25
-           Q36 17 30 15
-           Q27 20 23 20"
-        fill="#e7c68b"/>
+const princessCount = mobile ? 9 : 16;
 
-  <!-- Ձեռքեր -->
-  <path d="M24 36 L13 51
-           M40 36 L51 51"
-        stroke="#ffe5d4"
-        stroke-width="5"
-        stroke-linecap="round"/>
+if (!reducedMotion) {
 
-  <!-- Զգեստի վերև -->
-  <path d="M23 34 Q32 29 41 34
-           L38 49 H26 Z"
-        fill="#a5c9ed"
-        stroke="#d7b979"
-        stroke-width=".8"/>
+  for (let i = 0; i < princessCount; i++) {
 
-  <!-- Երկնագույն զգեստ -->
-  <path d="M26 46 Q20 62 5 82
-           Q32 94 59 82
-           Q44 62 38 46 Z"
-        fill="#b8d8f4"
-        stroke="#9ebcda"
-        stroke-width=".8"/>
+    const princess = document.createElement("div");
 
-  <!-- Զգեստի ծալքեր -->
-  <path d="M29 49 L20 83
-           M35 49 L44 83"
-        stroke="#eaf6ff"
-        stroke-width="2"
-        fill="none"/>
+    princess.className = "falling-princess";
 
-  <!-- Գոտի -->
-  <path d="M26 46 H38"
-        stroke="#d8bb80"
-        stroke-width="2"/>
+    const img = document.createElement("img");
 
-  <!-- Փայլեր -->
-  <g fill="#ffffff">
-    <circle cx="19" cy="73" r="1.5"/>
-    <circle cx="40" cy="65" r="1.5"/>
-    <circle cx="32" cy="79" r="2"/>
-    <circle cx="48" cy="80" r="1"/>
-  </g>
+    img.src = princessImage;
+    img.alt = "";
+    img.draggable = false;
 
-</svg>
-`;
+    princess.appendChild(img);
 
-/* Թափվող արքայադուստրեր */
+    princess.style.left =
+      (4 + Math.random() * 88) + "%";
 
-const rain = document.getElementById("fairytale-rain");
+    princess.style.width = mobile
+      ? (22 + Math.random() * 13) + "px"
+      : (35 + Math.random() * 30) + "px";
 
-for (let i = 0; i < 15; i++) {
+    princess.style.animationDuration =
+      (15 + Math.random() * 12) + "s";
 
-  const princess = document.createElement("div");
+    princess.style.animationDelay =
+      (-Math.random() * 25) + "s";
 
-  princess.className = "falling-princess";
-  princess.innerHTML = princessSVG;
+    img.style.animationDelay =
+      (-Math.random() * 5) + "s";
 
-  princess.style.left = Math.random() * 100 + "%";
-  princess.style.width = 20 + Math.random() * 15 + "px";
-  princess.style.animationDuration =
-    12 + Math.random() * 10 + "s";
+    rain.appendChild(princess);
 
-  princess.style.animationDelay =
-    -Math.random() * 22 + "s";
-
-  rain.appendChild(princess);
+  }
 
 }
 
-/* Նուրբ ոսկեգույն փայլեր */
+/* Ոսկեգույն կախարդական աստղիկներ */
 
-const invitation = document.querySelector(".invitation");
+if (!reducedMotion) {
 
-for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 18; i++) {
 
-  const star = document.createElement("span");
+    const star = document.createElement("span");
 
-  star.className = "sparkle";
-  star.textContent = i % 2 === 0 ? "✧" : "✦";
+    star.className = "sparkle";
 
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.fontSize = 7 + Math.random() * 12 + "px";
-  star.style.animationDelay = Math.random() * 5 + "s";
+    star.textContent =
+      i % 2 === 0 ? "✧" : "✦";
 
-  star.setAttribute("aria-hidden", "true");
+    star.style.left =
+      Math.random() * 100 + "%";
 
-  invitation.appendChild(star);
+    star.style.top =
+      Math.random() * 100 + "%";
+
+    star.style.fontSize =
+      (7 + Math.random() * 12) + "px";
+
+    star.style.animationDelay =
+      Math.random() * 5 + "s";
+
+    star.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(star);
+
+  }
 
 }
 
