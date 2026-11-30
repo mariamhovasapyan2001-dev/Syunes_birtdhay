@@ -4,848 +4,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Սյունե — 2 տարեկան</title>
+<title>Սյունեի 2-ամյակը</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
-  --blue: #b8d8ee;
-  --light: #edf7ff;
-  --deep: #466e94;
-  --gold: #b69b65;
-  --white: #ffffff;
+  --blue: #b7cde2;
+  --light: #eaf1f8;
+  --white: #fdfdff;
+  --text: #536b85;
+  --silver: #a9b8c9;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  background: #edf7ff;
-  color: #466e94;
-  font-family: 'Noto Sans Armenian', sans-serif;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-body.locked {
-  overflow: hidden;
-}
-
-/* Հեքիաթային բացում */
-
-#opening {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(
-    ellipse at center,
-    #ffffff,
-    #d9ebfa,
-    #a5c8e5
-  );
-  transition: opacity 1.2s, visibility 1.2s;
-}
-
-#opening.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.open-content {
-  padding: 30px;
-  animation: appear 1.5s ease;
-}
-
-.open-crown {
-  font-size: 65px;
-  animation: float 3s infinite ease-in-out;
-}
-
-.open-content h1 {
+  background: #eaf1f8;
+  color: var(--text);
   font-family: 'Noto Serif Armenian', serif;
-  font-size: clamp(40px, 10vw, 75px);
-  font-weight: 500;
-  margin: 20px 0;
+  font-weight: 400;
+  text-align: center;
 }
 
-.open-content p {
-  font-size: 15px;
-  line-height: 2;
-}
-
-.open-btn {
-  border: 1px solid #b69b65;
-  border-radius: 50px;
-  padding: 17px 35px;
-  margin-top: 20px;
-  background: #ffffff;
-  color: #466e94;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 10px 35px #779dc333;
-}
-
-/* Փայլող աստղեր */
-
-#sparkles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10000;
+.invitation {
+  max-width: 650px;
+  margin: 0 auto;
+  background: var(--white);
   overflow: hidden;
+  box-shadow: 0 0 70px rgba(83,107,133,.08);
 }
 
-.sparkle {
-  position: absolute;
-  color: #c5ab74;
-  animation: sparkleMove linear infinite;
-  text-shadow: 0 0 12px #ffffff;
-}
-
-@keyframes sparkleMove {
-  0% {
-    transform: translateY(-30px) rotate(0);
-    opacity: 0;
-  }
-  20% { opacity: .8; }
-  80% { opacity: .8; }
-  100% {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* Գլխավոր հատված */
+/* Գլխավոր նկար */
 
 .hero {
-  padding: 55px 20px 0;
-  background: linear-gradient(
-    180deg,
-    #dcecf9,
-    #f8fcff
-  );
+  position: relative;
+  width: 100%;
+  line-height: 0;
 }
 
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #9b8353;
-}
-
-.hero h1 {
-  font-family: 'Noto Serif Armenian', serif;
-  font-size: clamp(55px, 12vw, 100px);
-  font-weight: 500;
-  margin: 12px 0 0;
-}
-
-.english-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 36px;
-  color: #b69b65;
-  margin: 0 0 30px;
-}
-
-.photo-frame {
-  max-width: 470px;
-  margin: auto;
-  padding: 8px;
-  border: 1px solid #c7ae7d;
-  border-radius: 250px 250px 20px 20px;
-  background: #ffffff;
-  box-shadow: 0 15px 50px #7ca4c433;
-}
-
-.photo-frame img {
+.hero img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 240px 240px 14px 14px;
+  object-fit: contain;
+  object-position: top center;
 }
 
-.age {
-  position: relative;
-  margin: -38px auto 0;
-  width: 85px;
-  height: 85px;
-  border: 3px double #b69b65;
-  border-radius: 50%;
-  background: #ffffff;
-  display: grid;
-  place-items: center;
-  font-family: 'Great Vibes', cursive;
-  font-size: 60px;
-  box-shadow: 0 5px 25px #789fc433;
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background: linear-gradient(
+    transparent,
+    #fdfdff
+  );
+  pointer-events: none;
 }
 
-/* Հրավիրատոմսի տեքստ */
+/* Գլխավոր տեքստ */
 
-.invitation {
-  padding: 65px 24px;
-  max-width: 700px;
-  margin: auto;
+.intro {
+  padding: 10px 30px 45px;
 }
 
-.ornament {
-  color: #b69b65;
-  font-size: 25px;
-  letter-spacing: 12px;
-  margin-bottom: 25px;
+.small-title {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #91a5ba;
+  text-transform: uppercase;
 }
 
-h2 {
-  font-family: 'Noto Serif Armenian', serif;
-  font-size: clamp(24px, 5vw, 34px);
-  font-weight: 500;
-  line-height: 1.7;
+.name {
+  font-size: clamp(48px, 12vw, 75px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 15px 0 0;
+  line-height: 1.4;
 }
 
-.invitation p {
+.script {
+  font-family: 'Italianno', cursive;
+  font-size: 43px;
+  color: #91abc4;
+  margin: 0 0 20px;
+}
+
+.decor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #a6b9cc;
+  font-size: 19px;
+  margin: 25px auto;
+}
+
+.decor::before,
+.decor::after {
+  content: '';
+  width: 65px;
+  height: 1px;
+  background: #ccd8e5;
+}
+
+.intro h2 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.intro p {
   font-size: 15px;
   line-height: 2.3;
   font-weight: 400;
-}
-
-.signature {
-  font-family: 'Noto Serif Armenian', serif;
-  color: #a18a5c;
-  font-size: 21px !important;
+  max-width: 430px;
+  margin: 20px auto;
 }
 
 /* Ամսաթիվ */
 
 .date-section {
-  padding: 55px 20px;
   background: linear-gradient(
-    135deg,
-    #c7e0f3,
-    #edf7ff
+    145deg,
+    #e2ecf6,
+    #f1f6fb
   );
-}
-
-.date-number {
-  font-family: 'Great Vibes', cursive;
-  font-size: 110px;
-  line-height: 1.1;
-  color: #466e94;
+  padding: 45px 25px;
 }
 
 .month {
-  font-family: 'Noto Serif Armenian', serif;
-  font-size: 25px;
-  letter-spacing: 4px;
-}
-
-.date-line {
-  width: 100px;
-  height: 1px;
-  background: #b69b65;
-  margin: 25px auto;
-}
-
-.event-time {
-  font-size: 24px;
-  letter-spacing: 3px;
-}
-
-/* Օրացույց */
-
-.calendar {
-  max-width: 340px;
-  margin: 35px auto 0;
-  background: #ffffff99;
-  border: 1px solid #ffffff;
-  border-radius: 20px;
-  padding: 20px;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  align-items: center;
-}
-
-.calendar-grid span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
   font-size: 13px;
+  letter-spacing: 5px;
+  font-weight: 400;
+  margin-bottom: 25px;
 }
 
-.calendar-grid .weekday {
-  font-size: 11px;
-  color: #9b8353;
+.date-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
 }
 
-.calendar-grid .birthday {
-  background: #729dc0;
-  border: 2px solid #c9b27d;
-  color: #fff;
-  border-radius: 50%;
-  font-weight: 700;
+.date-side {
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 12px 0;
+  border-top: 1px solid #aebfd0;
+  border-bottom: 1px solid #aebfd0;
+}
+
+.date-number {
+  font-size: 85px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.year {
+  font-size: 15px;
+  letter-spacing: 5px;
+  margin-top: 25px;
 }
 
 /* Հետհաշվարկ */
 
 .countdown-section {
-  padding: 55px 15px;
-  background: #f9fcff;
+  padding: 45px 20px;
+}
+
+.section-title {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.8;
+  margin: 0 0 25px;
 }
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  max-width: 450px;
-  margin: 30px auto;
+  max-width: 420px;
+  margin: 25px auto 0;
 }
 
-.count-box {
+.count-item {
   flex: 1;
-  min-width: 0;
-  padding: 20px 5px;
-  border: 1px solid #d5e4f1;
-  border-radius: 15px;
-  background: #ffffff;
+  border-right: 1px solid #dce5ef;
 }
 
-.count-box strong {
+.count-item:last-child {
+  border-right: none;
+}
+
+.count-item strong {
   display: block;
-  font-family: 'Noto Serif Armenian', serif;
-  font-size: clamp(24px, 7vw, 38px);
-  font-weight: 500;
+  font-size: 32px;
+  font-weight: 400;
 }
 
-.count-box small {
+.count-item span {
+  display: block;
   font-size: 11px;
-  color: #8196a9;
+  margin-top: 10px;
+  color: #91a3b5;
 }
 
-/* Վայր և հասցե */
+/* Հանդիպման վայր */
 
 .location {
-  padding: 65px 20px;
-  background: #e1effa;
-}
-
-.location-card {
-  max-width: 500px;
-  margin: auto;
-  padding: 35px 20px;
-  background: #ffffffb3;
-  border: 1px solid #c5ad7c;
-  border-radius: 120px 120px 20px 20px;
+  padding: 45px 25px;
+  background: #edf3f9;
 }
 
 .location-icon {
-  font-size: 42px;
-  margin: 15px;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 15px;
+  color: #91abc4;
 }
 
 .location h3 {
-  font-family: 'Noto Serif Armenian', serif;
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 500;
   line-height: 1.8;
+  margin: 20px 0 8px;
 }
 
-.location p {
+.location .subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8298af;
+}
+
+.address {
   font-size: 14px;
   line-height: 2;
+  margin: 25px 0;
 }
 
-.map-btn {
+.map-button {
   display: block;
-  max-width: 310px;
-  margin: 14px auto;
-  padding: 16px 20px;
-  background: #6e97ba;
+  max-width: 290px;
+  margin: 12px auto;
+  padding: 15px 22px;
+  background: #a3bcd4;
   color: white;
-  border-radius: 50px;
-  text-decoration: none;
+  border: 1px solid #a3bcd4;
+  border-radius: 3px;
   font-size: 13px;
-  transition: .3s;
+  text-decoration: none;
+  transition: background .3s;
 }
 
-.map-btn:hover {
-  background: #466e94;
-  transform: translateY(-3px);
+.map-button:hover {
+  background: #819fbd;
 }
 
-.map-btn.secondary {
+.map-button.secondary {
   background: transparent;
-  color: #466e94;
-  border: 1px solid #6e97ba;
+  color: #607c99;
 }
 
 /* Վերջաբան */
 
 .footer {
-  padding: 60px 20px;
-  background: linear-gradient(
-    #f8fcff,
-    #c7e0f3
-  );
+  padding: 45px 25px 35px;
 }
 
 .footer h2 {
-  margin: 10px 0;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 20px 0;
 }
 
 .footer p {
-  line-height: 2;
   font-size: 14px;
+  line-height: 2.1;
 }
 
-.footer-script {
-  font-family: 'Great Vibes', cursive;
-  font-size: 45px;
-  color: #b69b65;
-  margin-top: 25px;
+.footer .script {
+  font-size: 50px;
+  margin: 25px 0 10px;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+.footer-date {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #91a5ba;
 }
 
-@keyframes appear {
-  from {
+/* Նուրբ փայլեր */
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  color: #b4c7da;
+  z-index: 10;
+  animation: twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
     opacity: 0;
-    transform: translateY(25px);
+    transform: scale(.5);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  50% {
+    opacity: .8;
+    transform: scale(1.2);
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 1s, transform 1s;
-}
+@media (max-width: 480px) {
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+  .intro {
+    padding: 5px 25px 35px;
+  }
+
+  .intro p {
+    font-size: 14px;
+  }
+
+  .date-number {
+    font-size: 72px;
+  }
+
+  .date-row {
+    gap: 15px;
+  }
+
+  .count-item strong {
+    font-size: 27px;
+  }
+
+  .count-item span {
+    font-size: 10px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  #sparkles {
+  .sparkle {
     display: none;
   }
 }
 
-@media(max-width: 480px) {
-  .hero {
-    padding-top: 40px;
-  }
-
-  .photo-frame {
-    max-width: 340px;
-  }
-
-  .invitation {
-    padding: 45px 22px;
-  }
-
-  .countdown {
-    gap: 6px;
-  }
-}
 </style>
 </head>
 
-<body class="locked">
+<body>
 
-<!-- Բացման էջ -->
+<main class="invitation">
 
-<div id="opening">
-  <div class="open-content">
-    <div class="open-crown">👑</div>
+  <!-- Գլխավոր նկար -->
 
-    <p class="eyebrow">ONCE UPON A TIME</p>
+  <section class="hero">
 
-    <h1>Սյունե</h1>
-
-    <p>
-      Մի փոքրիկ արքայադստեր<br>
-      մեծ հեքիաթը...
-    </p>
-
-    <button class="open-btn" onclick="openInvitation()">
-      Բացել հրավիրատոմսը ✦
-    </button>
-  </div>
-</div>
-
-<div id="sparkles" aria-hidden="true"></div>
-
-<!-- Գլխավոր նկար -->
-
-<section class="hero">
-
-  <div class="eyebrow">
-    A LITTLE PRINCESS TURNS TWO
-  </div>
-
-  <h1>Սյունե</h1>
-
-  <div class="english-title">
-    Cinderella's Fairytale
-  </div>
-
-  <div class="photo-frame">
     <img
       src="https://cdn.shopify.com/s/files/1/0733/9681/4030/files/1467a0477099d2a8874cd097329102c4.jpg?v=1796023102"
-      alt="Սյունեի հեքիաթային ծննդյան հրավիրատոմս"
+      alt="Սյունեի հեքիաթային 2-ամյակը"
       fetchpriority="high"
     >
-  </div>
 
-  <div class="age">2</div>
+  </section>
 
-</section>
+  <!-- Հրավիրատոմս -->
 
-<!-- Հրավիրատոմսի տեքստ -->
+  <section class="intro">
 
-<section class="invitation reveal">
-
-  <div class="ornament">✧ ♡ ✧</div>
-
-  <h2>Սիրելի՛ հյուրեր</h2>
-
-  <p>
-    Լինում է, չի լինում, մի փոքրիկ արքայադուստր է լինում,
-    ում ժպիտը լուսավորում է աշխարհը,
-    իսկ ծիծաղը՝ ամեն սովորական օրը
-    վերածում իսկական հեքիաթի։
-  </p>
-
-  <p>
-    Մեր փոքրիկ հրաշքը՝ Սյունեն,
-    արդեն դառնում է 2 տարեկան։
-  </p>
-
-  <p>
-    Սիրով հրավիրում ենք Ձեզ միանալու
-    մեր կախարդական տոնին և միասին
-    բացելու Սյունեի հեքիաթի երկրորդ էջը։
-  </p>
-
-  <p>
-    Մեզ սպասվում է Մոխրոտիկի հեքիաթային աշխարհը՝
-    լի ժպիտներով, ուրախությամբ,
-    կախարդական պահերով և անմոռանալի հիշողություններով։
-  </p>
-
-  <p class="signature">
-    Սիրով՝ Սյունե և ընտանիք ♡
-  </p>
-
-</section>
-
-<!-- Ամսաթիվ -->
-
-<section class="date-section reveal">
-
-  <div class="eyebrow">
-    SAVE THE DATE
-  </div>
-
-  <div class="date-number">11</div>
-
-  <div class="month">ԴԵԿՏԵՄԲԵՐ</div>
-
-  <p>2026 թ. • Ուրբաթ</p>
-
-  <div class="date-line"></div>
-
-  <div class="event-time">Ժամը 16:00</div>
-
-  <div class="calendar">
-    <div class="calendar-grid">
-
-      <span class="weekday">Երկ</span>
-      <span class="weekday">Երք</span>
-      <span class="weekday">Չրք</span>
-      <span class="weekday">Հնգ</span>
-      <span class="weekday">Ուրբ</span>
-      <span class="weekday">Շբթ</span>
-      <span class="weekday">Կիր</span>
-
-      <span></span>
-      <span>1</span>
-      <span>2</span>
-      <span>3</span>
-      <span>4</span>
-      <span>5</span>
-      <span>6</span>
-
-      <span>7</span>
-      <span>8</span>
-      <span>9</span>
-      <span>10</span>
-      <span class="birthday">11</span>
-      <span>12</span>
-      <span>13</span>
-
-      <span>14</span>
-      <span>15</span>
-      <span>16</span>
-      <span>17</span>
-      <span>18</span>
-      <span>19</span>
-      <span>20</span>
-
-      <span>21</span>
-      <span>22</span>
-      <span>23</span>
-      <span>24</span>
-      <span>25</span>
-      <span>26</span>
-      <span>27</span>
-
-      <span>28</span>
-      <span>29</span>
-      <span>30</span>
-      <span>31</span>
-
-    </div>
-  </div>
-
-</section>
-
-<!-- Հետհաշվարկ -->
-
-<section class="countdown-section reveal">
-
-  <div class="ornament">✧ ♡ ✧</div>
-
-  <h2 id="countdown-title">
-    Մինչև հեքիաթի սկիզբը
-  </h2>
-
-  <div class="countdown">
-
-    <div class="count-box">
-      <strong id="days">00</strong>
-      <small>Օր</small>
+    <div class="small-title">
+      Once upon a time
     </div>
 
-    <div class="count-box">
-      <strong id="hours">00</strong>
-      <small>Ժամ</small>
+    <h1 class="name">Սյունե</h1>
+
+    <div class="script">
+      A little princess turns two
     </div>
 
-    <div class="count-box">
-      <strong id="minutes">00</strong>
-      <small>Րոպե</small>
-    </div>
+    <div class="decor">✧</div>
 
-    <div class="count-box">
-      <strong id="seconds">00</strong>
-      <small>Վայրկյան</small>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- Հանդիպման վայր -->
-
-<section class="location reveal">
-
-  <div class="location-card">
-
-    <div class="location-icon">🏰</div>
-
-    <div class="eyebrow">
-      THE MAGICAL PLACE
-    </div>
-
-    <h2>Հանդիպման վայրը</h2>
-
-    <h3>
-      «ՄԱՆԿԱՆ ՄՈԼՈՐԱԿ»<br>
-      ՄԱՆԿԱԿԱՆ ՍՐՃԱՐԱՆ
-    </h3>
+    <h2>Սիրելի՛ հյուրեր</h2>
 
     <p>
-      Երևան, Առնո Բաբաջանյան փողոց,<br>
-      110 շենք
+      Մեր փոքրիկ արքայադստեր հեքիաթի
+      երկրորդ էջն է բացվում...
     </p>
 
-    <div class="date-line"></div>
+    <p>
+      Սիրով հրավիրում ենք Ձեզ
+      Սյունեի 2-ամյակի տոնակատարությանը՝
+      միասին անցկացնելու մի կախարդական օր
+      Մոխրոտիկի հեքիաթային աշխարհում։
+    </p>
 
-    <a class="map-btn"
+  </section>
+
+  <!-- Ամսաթիվ և ժամ -->
+
+  <section class="date-section">
+
+    <div class="month">
+      ԴԵԿՏԵՄԲԵՐ
+    </div>
+
+    <div class="date-row">
+
+      <div class="date-side">
+        ՈՒՐԲԱԹ
+      </div>
+
+      <div class="date-number">
+        11
+      </div>
+
+      <div class="date-side">
+        ԺԱՄԸ 16:00
+      </div>
+
+    </div>
+
+    <div class="year">
+      2026
+    </div>
+
+  </section>
+
+  <!-- Հետհաշվարկ -->
+
+  <section class="countdown-section">
+
+    <div class="decor">✧</div>
+
+    <h2 class="section-title" id="countdown-title">
+      Մինչև մեր հեքիաթային օրը
+    </h2>
+
+    <div class="countdown">
+
+      <div class="count-item">
+        <strong id="days">00</strong>
+        <span>Օր</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="hours">00</strong>
+        <span>Ժամ</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="minutes">00</strong>
+        <span>Րոպե</span>
+      </div>
+
+      <div class="count-item">
+        <strong id="seconds">00</strong>
+        <span>Վայրկյան</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Հանդիպման վայր -->
+
+  <section class="location">
+
+    <svg class="location-icon"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.2">
+
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+
+    </svg>
+
+    <h2 class="section-title">
+      Հանդիպման վայրը
+    </h2>
+
+    <h3>
+      «ՄԱՆԿԱՆ ՄՈԼՈՐԱԿ»
+    </h3>
+
+    <div class="subtitle">
+      ՄԱՆԿԱԿԱՆ ՍՐՃԱՐԱՆ
+    </div>
+
+    <p class="address">
+      ք. Երևան<br>
+      Առնո Բաբաջանյան փողոց, 110 շենք
+    </p>
+
+    <a class="map-button"
        href="https://www.google.com/maps/dir/?api=1&destination=110%20Arno%20Babajanyan%20Street%2C%20Yerevan%2C%20Armenia"
        target="_blank"
        rel="noopener noreferrer">
-       📍 Բացել Google Maps-ով
+
+       Ինչպես հասնել — Google Maps
+
     </a>
 
-    <a class="map-btn secondary"
+    <a class="map-button secondary"
        href="https://yandex.com/maps/?mode=routes&rtext=~110%20Arno%20Babajanyan%20Street%2C%20Yerevan&rtt=auto"
        target="_blank"
        rel="noopener noreferrer">
+
        Բացել Yandex Maps-ով
+
     </a>
 
-  </div>
+  </section>
 
-</section>
+  <!-- Վերջաբան -->
 
-<!-- Վերջաբան -->
+  <section class="footer">
 
-<section class="footer reveal">
+    <div class="decor">♡</div>
 
-  <div class="ornament">✧ 👑 ✧</div>
+    <h2>Սիրով սպասում ենք Ձեզ</h2>
 
-  <h2>Սիրով սպասում ենք Ձեզ</h2>
+    <p>
+      Ձեր ներկայությամբ մեր փոքրիկի
+      հեքիաթն ավելի գեղեցիկ կդառնա։
+    </p>
 
-  <p>
-    Թող այս օրը դառնա մի գեղեցիկ հեքիաթ,<br>
-    որի ամենաթանկ մասնիկը կլինի<br>
-    Ձեր ներկայությունը։
-  </p>
+    <div class="script">
+      With love, Syune
+    </div>
 
-  <div class="footer-script">
-    Syune turns two
-  </div>
+    <div class="footer-date">
+      11 · 12 · 2026
+    </div>
 
-  <p>11.12.2026 ♡</p>
+  </section>
 
-</section>
+</main>
 
 <script>
 
-/* Հրավիրատոմսի բացում */
+/* Հետհաշվարկ */
 
-function openInvitation() {
-  document.getElementById('opening')
-    .classList.add('hidden');
-
-  document.body.classList.remove('locked');
-
-  window.scrollTo(0, 0);
-}
-
-/* Կախարդական աստղիկներ */
-
-const sparkleContainer =
-  document.getElementById('sparkles');
-
-for (let i = 0; i < 25; i++) {
-  const star = document.createElement('span');
-
-  star.className = 'sparkle';
-  star.textContent = i % 3 === 0 ? '✧' : '✦';
-
-  star.style.left = Math.random() * 100 + '%';
-  star.style.fontSize = 8 + Math.random() * 14 + 'px';
-  star.style.animationDuration = 7 + Math.random() * 10 + 's';
-  star.style.animationDelay = -Math.random() * 15 + 's';
-
-  sparkleContainer.appendChild(star);
-}
-
-/* Հետհաշվարկ՝ Երևանի ժամով */
-
-const birthday = new Date(
-  '2026-12-11T16:00:00+04:00'
+const eventDate = new Date(
+  "2026-12-11T16:00:00+04:00"
 ).getTime();
 
-function updateCountdown() {
+function countdown() {
 
-  const remaining = Math.max(
-    0, birthday - Date.now()
+  const distance = Math.max(
+    0, eventDate - Date.now()
   );
 
   const days = Math.floor(
-    remaining / 86400000
+    distance / 86400000
   );
 
   const hours = Math.floor(
-    remaining / 3600000 % 24
+    distance / 3600000 % 24
   );
 
   const minutes = Math.floor(
-    remaining / 60000 % 60
+    distance / 60000 % 60
   );
 
   const seconds = Math.floor(
-    remaining / 1000 % 60
+    distance / 1000 % 60
   );
 
-  document.getElementById('days').textContent =
-    String(days).padStart(2, '0');
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
 
-  document.getElementById('hours').textContent =
-    String(hours).padStart(2, '0');
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
 
-  document.getElementById('minutes').textContent =
-    String(minutes).padStart(2, '0');
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
 
-  document.getElementById('seconds').textContent =
-    String(seconds).padStart(2, '0');
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
 
-  if (remaining === 0) {
-    document.getElementById(
-      'countdown-title'
-    ).textContent = 'Հեքիաթի օրը եկել է ♡';
+  if (distance === 0) {
+    document.getElementById("countdown-title")
+      .textContent = "Մեր հեքիաթային օրը եկել է";
   }
+
 }
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+countdown();
+setInterval(countdown, 1000);
 
-/* Սահուն հայտնվող հատվածներ */
+/* Նուրբ կախարդական փայլեր */
 
-if ('IntersectionObserver' in window) {
+for (let i = 0; i < 12; i++) {
 
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
+  const star = document.createElement("span");
 
-  document.querySelectorAll('.reveal')
-    .forEach(element => observer.observe(element));
+  star.className = "sparkle";
+  star.textContent = "✧";
 
-} else {
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = 8 + Math.random() * 10 + "px";
+  star.style.animationDelay = Math.random() * 5 + "s";
 
-  document.querySelectorAll('.reveal')
-    .forEach(element => element.classList.add('visible'));
+  star.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(star);
 
 }
 
@@ -853,4 +626,3 @@ if ('IntersectionObserver' in window) {
 
 </body>
 </html>
- 
