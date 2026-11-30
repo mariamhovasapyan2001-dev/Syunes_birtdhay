@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Սյունե | Հեքիաթային 2-ամյակ</title>
+<title>Syune’s 2nd Birthday</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 
@@ -37,24 +37,24 @@ body {
   font-family: 'Noto Serif Armenian', serif;
   text-align: center;
   overflow-x: hidden;
+  isolation: isolate;
 }
 
-/* ՆՈՐ BACKGROUND ՆԿԱՐ */
+/* BACKGROUND ՆԿԱՐ */
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   background-image: url("https://cdn.shopify.com/s/files/1/0733/9681/4030/files/IMG_2735.jpg?v=1796031368");
   background-size: cover;
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
-  z-index: -2;
+  z-index: -1;
+  pointer-events: none;
 }
 
-/* Հիմնական հրավիրատոմս */
+/* ՀԻՄՆԱԿԱՆ ՀՐԱՎԻՐԱՏՈՄՍ */
 
 .invitation {
   position: relative;
@@ -65,7 +65,7 @@ body::before {
   box-shadow: 0 0 80px #8da6c020;
 }
 
-/* Ոսկեգույն երիզով տառեր */
+/* ՈՍԿԵԳՈՒՅՆ ԵՐԻԶՈՎ ՏԱՌԵՐ */
 
 .gold-text {
   color: #6989ae;
@@ -76,7 +76,7 @@ body::before {
     0 2px 10px #d6bd8c30;
 }
 
-/* Գլխավոր հատված */
+/* ԳԼԽԱՎՈՐ ՀԱՏՎԱԾ */
 
 .hero {
   position: relative;
@@ -85,24 +85,24 @@ body::before {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: .9fr 1.1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 45px;
   max-width: 850px;
   margin: auto;
 }
 
-/* Նկարի արքայական շրջանակ */
+/* ՍՅՈՒՆԵԻ ԱՄԲՈՂՋԱԿԱՆ ՆԿԱՐԸ */
 
 .photo-frame {
   position: relative;
-  max-width: 330px;
+  max-width: 340px;
   width: 100%;
   margin: auto;
   padding: 7px;
   background: #fffdfa;
   border: 1px solid var(--gold);
-  border-radius: 180px 180px 12px 12px;
+  border-radius: 5px;
   box-shadow:
     0 15px 40px #6e92b52b,
     0 0 0 5px #ffffff80;
@@ -113,7 +113,7 @@ body::before {
   position: absolute;
   inset: -8px;
   border: 1px solid #d9c39b;
-  border-radius: 190px 190px 18px 18px;
+  border-radius: 8px;
   pointer-events: none;
 }
 
@@ -121,7 +121,10 @@ body::before {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 170px 170px 7px 7px;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 0;
 }
 
 .photo-decoration {
@@ -140,12 +143,17 @@ body::before {
   font-size: 22px;
 }
 
-/* Թագ և գլխավոր գրություններ */
+/* ՆԿԱՐԻ ԿՈՂՔԻ ԳՐՈՒԹՅՈՒՆԸ */
+
+.hero-content {
+  min-width: 0;
+  text-align: center;
+}
 
 .crown {
   width: 75px;
   height: 50px;
-  margin: 0 auto 10px;
+  margin: 0 auto 15px;
   color: var(--gold);
 }
 
@@ -155,13 +163,55 @@ body::before {
   letter-spacing: 4px;
   text-transform: uppercase;
   color: #ad915d;
+  margin-bottom: 20px;
 }
 
-.name {
-  font-size: clamp(40px, 7vw, 80px);
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 10px 0 0;
+.birthday-title {
+  margin: 0;
+  font-weight: 400;
+}
+
+.birthday-name {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #6989ae;
+  -webkit-text-stroke: .65px #c3a36b;
+  paint-order: stroke fill;
+  text-shadow: 1px 2px 0 #ffffff;
+}
+
+.birthday-age {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(80px, 12vw, 140px);
+  font-weight: 400;
+  line-height: 1;
+  color: #91b0d0;
+  -webkit-text-stroke: 1px #bda16c;
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 #fff;
+  margin: 8px 0;
+}
+
+.birthday-age sup {
+  font-size: .36em;
+  font-style: italic;
+  vertical-align: super;
+}
+
+.birthday-word {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #6989ae;
+  -webkit-text-stroke: .55px #c3a36b;
+  paint-order: stroke fill;
+  text-shadow: 1px 2px 0 #ffffff;
 }
 
 .script {
@@ -172,32 +222,15 @@ body::before {
   margin: 0;
 }
 
-.age {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 115px;
-  font-weight: 400;
-  line-height: 1;
-  margin: 15px 0 0;
-  color: #afc9e2;
-  -webkit-text-stroke: 1px #bda16c;
-  text-shadow: 2px 2px 0 #fff;
-}
-
-.age-label {
-  font-size: 16px;
-  letter-spacing: 5px;
-  margin-top: 5px;
-}
-
 .hero-date {
   font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   letter-spacing: 4px;
   color: #aa8e5c;
-  margin-top: 22px;
+  margin-top: 25px;
 }
 
-/* Ոսկեգույն զարդանախշ */
+/* ՈՍԿԵԳՈՒՅՆ ԶԱՐԴԱՆԱԽՇ */
 
 .ornament {
   display: flex;
@@ -222,7 +255,7 @@ body::before {
   );
 }
 
-/* Հրավիրատոմսի տեքստ */
+/* ՀՐԱՎԻՐԱՏՈՄՍԻ ՏԵՔՍՏ */
 
 .message {
   position: relative;
@@ -248,7 +281,7 @@ body::before {
   font-weight: 600;
 }
 
-/* Ամսաթիվ */
+/* ԱՄՍԱԹԻՎ */
 
 .date-section {
   padding: 45px 20px;
@@ -293,7 +326,7 @@ body::before {
   color: #a88b57;
 }
 
-/* Հետհաշվարկ */
+/* ՀԵՏՀԱՇՎԱՐԿ */
 
 .countdown-section {
   padding: 35px 20px 45px;
@@ -333,7 +366,7 @@ body::before {
   color: #9c8966;
 }
 
-/* Հանդիպման վայրը */
+/* ՀԱՆԴԻՊՄԱՆ ՎԱՅՐԸ */
 
 .location {
   padding: 45px 25px;
@@ -400,7 +433,7 @@ body::before {
   color: #627f9e;
 }
 
-/* Վերջաբան */
+/* ՎԵՐՋԱԲԱՆ */
 
 .footer {
   padding: 40px 25px 35px;
@@ -489,7 +522,7 @@ body::before {
 
 }
 
-/* Կախարդական ոսկեգույն փայլեր */
+/* ԿԱԽԱՐԴԱԿԱՆ ՈՍԿԵԳՈՒՅՆ ՓԱՅԼԵՐ */
 
 .sparkle {
   position: fixed;
@@ -528,54 +561,68 @@ body::before {
   }
 
   .hero {
-    padding: 45px 20px 25px;
+    padding: 45px 20px 30px;
   }
 
   .hero-grid {
     grid-template-columns:
-      minmax(0,.95fr)
-      minmax(0,1.05fr);
-    gap: 17px;
+      minmax(0,1fr)
+      minmax(0,1fr);
+    gap: 18px;
   }
 
   .photo-frame {
     padding: 4px;
-    max-width: 210px;
+    max-width: 220px;
   }
 
   .photo-frame::before {
     inset: -5px;
   }
 
+  .photo-frame img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .photo-decoration {
+    width: 32px;
+    height: 32px;
+    bottom: -15px;
+    font-size: 17px;
+  }
+
   .crown {
     width: 45px;
     height: 35px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
   }
 
   .eyebrow {
     font-size: 8px;
     letter-spacing: 1.5px;
+    margin-bottom: 12px;
   }
 
-  .name {
-    font-size: clamp(29px, 8vw, 46px);
-    margin-top: 8px;
+  .birthday-name {
+    font-size: clamp(30px, 9vw, 48px);
+    -webkit-text-stroke: .4px #c3a36b;
+  }
+
+  .birthday-age {
+    font-size: clamp(55px, 18vw, 90px);
+    margin: 5px 0;
+  }
+
+  .birthday-word {
+    font-size: clamp(27px, 8vw, 43px);
+    -webkit-text-stroke: .4px #c3a36b;
   }
 
   .script {
     font-size: 23px;
     line-height: 1.3;
-  }
-
-  .age {
-    font-size: 70px;
-    margin-top: 10px;
-  }
-
-  .age-label {
-    font-size: 11px;
-    letter-spacing: 2px;
   }
 
   .hero-date {
@@ -644,17 +691,19 @@ body::before {
 
 <body>
 
-<!-- Վերևից թափվող Մոխրոտիկներ -->
+<!-- ՎԵՐԵՎԻՑ ԹԱՓՎՈՂ ՄՈԽՐՈՏԻԿՆԵՐ -->
 
 <div id="princess-rain" aria-hidden="true"></div>
 
 <main class="invitation">
 
-  <!-- Գլխավոր հատված -->
+  <!-- ԳԼԽԱՎՈՐ ՀԱՏՎԱԾ -->
 
   <section class="hero">
 
     <div class="hero-grid">
+
+      <!-- ՍՅՈՒՆԵԻ ԱՄԲՈՂՋԱԿԱՆ ՆԿԱՐԸ -->
 
       <div class="photo-frame">
 
@@ -667,6 +716,8 @@ body::before {
         <div class="photo-decoration">✧</div>
 
       </div>
+
+      <!-- ԱՆԳԼԵՐԵՆ ՎԵՐՆԱԳԻՐ -->
 
       <div class="hero-content">
 
@@ -691,19 +742,21 @@ body::before {
           Once upon a time
         </div>
 
-        <h1 class="name gold-text">
-          Սյունե
+        <h1 class="birthday-title" lang="en">
+
+          <span class="birthday-name">
+            Syune’s
+          </span>
+
+          <span class="birthday-age">
+            2<sup>nd</sup>
+          </span>
+
+          <span class="birthday-word">
+            Birthday
+          </span>
+
         </h1>
-
-        <div class="script">
-          A little princess
-        </div>
-
-        <div class="age">2</div>
-
-        <div class="age-label gold-text">
-          ՏԱՐԵԿԱՆ
-        </div>
 
         <div class="hero-date">
           11.12.2026
@@ -715,7 +768,7 @@ body::before {
 
   </section>
 
-  <!-- Հրավիրատոմսի տեքստ -->
+  <!-- ՀՐԱՎԻՐԱՏՈՄՍԻ ՏԵՔՍՏ -->
 
   <section class="message">
 
@@ -751,7 +804,7 @@ body::before {
 
   </section>
 
-  <!-- Ամսաթիվ և ժամ -->
+  <!-- ԱՄՍԱԹԻՎ ԵՎ ԺԱՄ -->
 
   <section class="date-section">
 
@@ -779,7 +832,7 @@ body::before {
 
   </section>
 
-  <!-- Հետհաշվարկ -->
+  <!-- ՀԵՏՀԱՇՎԱՐԿ -->
 
   <section class="countdown-section">
 
@@ -818,7 +871,7 @@ body::before {
 
   </section>
 
-  <!-- Հանդիպման վայրը -->
+  <!-- ՀԱՆԴԻՊՄԱՆ ՎԱՅՐԸ -->
 
   <section class="location">
 
@@ -877,7 +930,7 @@ body::before {
 
   </section>
 
-  <!-- Վերջաբան -->
+  <!-- ՎԵՐՋԱԲԱՆ -->
 
   <section class="footer">
 
@@ -906,7 +959,7 @@ body::before {
 
 <script>
 
-/* ԳԵՂԵՑԻԿ ՄՈԽՐՈՏԻԿՆԵՐ */
+/* ՄՈԽՐՈՏԻԿՆԵՐԻ ԱՆԻՄԱՑԻԱ */
 
 const princessImage = "princess.png";
 
@@ -958,7 +1011,7 @@ if (!reducedMotion) {
 
 }
 
-/* Ոսկեգույն կախարդական աստղիկներ */
+/* ՈՍԿԵԳՈՒՅՆ ԿԱԽԱՐԴԱԿԱՆ ԱՍՏՂԻԿՆԵՐ */
 
 if (!reducedMotion) {
 
@@ -991,7 +1044,7 @@ if (!reducedMotion) {
 
 }
 
-/* Հետհաշվարկ Երևանի ժամով */
+/* ՀԵՏՀԱՇՎԱՐԿ ԵՐԵՎԱՆԻ ԺԱՄՈՎ */
 
 const eventDate = new Date(
   "2026-12-11T16:00:00+04:00"
