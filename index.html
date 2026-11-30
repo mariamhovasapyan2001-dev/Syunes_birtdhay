@@ -85,7 +85,7 @@ body::before {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   align-items: center;
   gap: 45px;
   max-width: 850px;
@@ -143,27 +143,11 @@ body::before {
   font-size: 22px;
 }
 
-/* ՆԿԱՐԻ ԿՈՂՔԻ ԳՐՈՒԹՅՈՒՆԸ */
+/* ԱՆԳԼԵՐԵՆ ՎԵՐՆԱԳԻՐ */
 
 .hero-content {
   min-width: 0;
   text-align: center;
-}
-
-.crown {
-  width: 75px;
-  height: 50px;
-  margin: 0 auto 15px;
-  color: var(--gold);
-}
-
-.eyebrow {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 13px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #ad915d;
-  margin-bottom: 20px;
 }
 
 .birthday-title {
@@ -340,7 +324,7 @@ body::before {
 
 .countdown {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0,1fr));
   gap: 12px;
   max-width: 430px;
   margin: 25px auto 0;
@@ -593,18 +577,6 @@ body::before {
     font-size: 17px;
   }
 
-  .crown {
-    width: 45px;
-    height: 35px;
-    margin-bottom: 8px;
-  }
-
-  .eyebrow {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-bottom: 12px;
-  }
-
   .birthday-name {
     font-size: clamp(30px, 9vw, 48px);
     -webkit-text-stroke: .4px #c3a36b;
@@ -720,27 +692,6 @@ body::before {
       <!-- ԱՆԳԼԵՐԵՆ ՎԵՐՆԱԳԻՐ -->
 
       <div class="hero-content">
-
-        <svg class="crown"
-             viewBox="0 0 100 65"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.5">
-
-          <path d="M12 18 L30 35 L50 8 L70 35 L88 18 L78 53 H22 Z"/>
-          <path d="M22 59 H78"/>
-
-          <circle cx="12" cy="14" r="4"/>
-          <circle cx="50" cy="5" r="4"/>
-          <circle cx="88" cy="14" r="4"/>
-
-          <path d="M45 39 L50 31 L55 39 L50 47 Z"/>
-
-        </svg>
-
-        <div class="eyebrow">
-          Once upon a time
-        </div>
 
         <h1 class="birthday-title" lang="en">
 
