@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Syune’s 2nd Birthday</title>
+<title>Syune's 2nd Birthday</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,8 @@
   --pearl: #fffdfa;
   --gold: #c3a36b;
   --light-gold: #e9d8b5;
+  --magic-purple: #b8a5d4;
+  --magic-pink: #f4c6d7;
   --armenian-font: 'Noto Sans Armenian', sans-serif;
 }
 
@@ -34,7 +36,7 @@ html {
 body {
   margin: 0;
   color: var(--deep);
-  background: #e8eff8;
+  background: linear-gradient(180deg, #e8eff8 0%, #f0e6f6 50%, #e8eff8 100%);
   font-family: var(--armenian-font);
   font-weight: 300;
   text-align: center;
@@ -58,6 +60,7 @@ body::before {
   background-repeat: no-repeat;
   z-index: -1;
   pointer-events: none;
+  opacity: 0.3;
 }
 
 /* ՀԻՄՆԱԿԱՆ ՀՐԱՎԻՐԱՏՈՄՍ */
@@ -67,13 +70,19 @@ body::before {
   max-width: 1000px;
   margin: 0 auto;
   overflow: hidden;
-  background: rgba(255, 253, 250, 0.68);
-  box-shadow: 0 0 80px #8da6c020;
+  background: rgba(255, 253, 250, 0.75);
+  box-shadow: 
+    0 0 80px #8da6c020,
+    0 0 120px #b8a5d415,
+    inset 0 0 60px rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
 }
 
 .gold-text {
   color: #6989ae;
-  text-shadow: 0 2px 10px #d6bd8c30;
+  text-shadow: 
+    0 2px 10px #d6bd8c30,
+    0 0 20px rgba(195, 163, 107, 0.3);
 }
 
 /* ԳԼԽԱՎՈՐ ՀԱՏՎԱԾ */
@@ -81,6 +90,27 @@ body::before {
 .hero {
   position: relative;
   padding: 65px 35px 50px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--gold), 
+    var(--magic-purple), 
+    var(--gold), 
+    transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 .hero-grid {
@@ -100,12 +130,29 @@ body::before {
   width: 100%;
   margin: auto;
   padding: 7px;
-  background: #fffdfa;
-  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #fffdfa, #f8f0ff);
+  border: 2px solid var(--gold);
   border-radius: 5px;
   box-shadow:
     0 15px 40px #6e92b52b,
-    0 0 0 5px #ffffff80;
+    0 0 0 5px #ffffff80,
+    0 0 30px rgba(195, 163, 107, 0.4);
+  animation: photoGlow 4s ease-in-out infinite;
+}
+
+@keyframes photoGlow {
+  0%, 100% {
+    box-shadow:
+      0 15px 40px #6e92b52b,
+      0 0 0 5px #ffffff80,
+      0 0 30px rgba(195, 163, 107, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 15px 40px #6e92b52b,
+      0 0 0 5px #ffffff80,
+      0 0 50px rgba(184, 165, 212, 0.6);
+  }
 }
 
 .photo-frame::before {
@@ -115,6 +162,20 @@ body::before {
   border: 1px solid #d9c39b;
   border-radius: 8px;
   pointer-events: none;
+}
+
+.photo-frame::after {
+  content: '✨';
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  font-size: 30px;
+  animation: sparkleRotate 3s ease-in-out infinite;
+}
+
+@keyframes sparkleRotate {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
 }
 
 .photo-frame img {
@@ -133,7 +194,7 @@ body::before {
   left: 50%;
   transform: translateX(-50%);
   color: var(--gold);
-  background: #fffdfa;
+  background: linear-gradient(135deg, #fffdfa, #f8f0ff);
   width: 43px;
   height: 43px;
   display: grid;
@@ -141,6 +202,7 @@ body::before {
   border: 1px solid var(--gold);
   border-radius: 50%;
   font-size: 22px;
+  box-shadow: 0 0 20px rgba(195, 163, 107, 0.5);
 }
 
 /* ԱՆԳԼԵՐԵՆ ՎԵՐՆԱԳԻՐ */
@@ -164,7 +226,15 @@ body::before {
   color: #6989ae;
   -webkit-text-stroke: .65px #c3a36b;
   paint-order: stroke fill;
-  text-shadow: 1px 2px 0 #ffffff;
+  text-shadow: 
+    1px 2px 0 #ffffff,
+    0 0 30px rgba(195, 163, 107, 0.4);
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% { text-shadow: 1px 2px 0 #ffffff, 0 0 30px rgba(195, 163, 107, 0.4); }
+  50% { text-shadow: 1px 2px 0 #ffffff, 0 0 50px rgba(184, 165, 212, 0.6); }
 }
 
 .birthday-age {
@@ -176,7 +246,9 @@ body::before {
   color: #91b0d0;
   -webkit-text-stroke: 1px #bda16c;
   paint-order: stroke fill;
-  text-shadow: 2px 2px 0 #fff;
+  text-shadow: 
+    2px 2px 0 #fff,
+    0 0 40px rgba(195, 163, 107, 0.5);
   margin: 8px 0;
 }
 
@@ -195,7 +267,9 @@ body::before {
   color: #6989ae;
   -webkit-text-stroke: .55px #c3a36b;
   paint-order: stroke fill;
-  text-shadow: 1px 2px 0 #ffffff;
+  text-shadow: 
+    1px 2px 0 #ffffff,
+    0 0 30px rgba(195, 163, 107, 0.4);
 }
 
 .script {
@@ -224,6 +298,7 @@ body::before {
   margin: 25px auto;
   color: var(--gold);
   font-size: 20px;
+  position: relative;
 }
 
 .ornament::before,
@@ -281,6 +356,12 @@ body::before {
   height: 20px;
   vertical-align: middle;
   object-fit: contain;
+  animation: emojiFloat 2s ease-in-out infinite;
+}
+
+@keyframes emojiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 /* ԱՄՍԱԹԻՎ */
@@ -290,6 +371,18 @@ body::before {
   background: rgba(230, 239, 249, 0.55);
   border-top: 1px solid #d8c6a5;
   border-bottom: 1px solid #d8c6a5;
+  position: relative;
+}
+
+.date-section::before {
+  content: '✨ ✨ ✨';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  letter-spacing: 20px;
+  opacity: 0.6;
 }
 
 .month {
@@ -323,6 +416,7 @@ body::before {
   line-height: 1;
   color: #7595b8;
   -webkit-text-stroke: .8px #c3a36b;
+  text-shadow: 0 0 30px rgba(195, 163, 107, 0.4);
 }
 
 .year {
@@ -357,7 +451,13 @@ body::before {
   padding: 18px 5px;
   border: 1px solid #d8c5a0;
   border-radius: 45px 45px 8px 8px;
-  background: #ffffffa6;
+  background: linear-gradient(135deg, #ffffffa6, #f8f0ff);
+  box-shadow: 0 5px 15px rgba(195, 163, 107, 0.2);
+  transition: transform 0.3s;
+}
+
+.count-item:hover {
+  transform: translateY(-5px);
 }
 
 .count-item strong {
@@ -386,11 +486,12 @@ body::before {
   max-width: 500px;
   margin: auto;
   padding: 40px 20px;
-  background: #fffdfaab;
+  background: linear-gradient(135deg, #fffdfaab, #f8f0ff);
   border: 1px solid #cbb184;
   border-radius: 130px 130px 12px 12px;
   outline: 1px solid #d8c5a0;
   outline-offset: 5px;
+  box-shadow: 0 10px 40px rgba(195, 163, 107, 0.3);
 }
 
 .location-icon {
@@ -430,18 +531,20 @@ body::before {
   padding: 15px 12px;
   border: 1px solid #c3a36b;
   border-radius: 50px;
-  background: #8faecc;
+  background: linear-gradient(135deg, #8faecc, #a7c6e2);
   color: #ffffff;
   text-decoration: none;
   font-family: var(--armenian-font);
   font-size: 13px;
   font-weight: 300;
   transition: .3s;
+  box-shadow: 0 5px 20px rgba(143, 174, 204, 0.4);
 }
 
 .map-button:hover {
-  background: #6c8eb0;
+  background: linear-gradient(135deg, #6c8eb0, #8faecc);
   transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(143, 174, 204, 0.5);
 }
 
 .map-button.secondary {
@@ -480,9 +583,9 @@ body::before {
   color: #ad915d;
 }
 
-/* ՄՈԽՐՈՏԻԿՆԵՐԻ ԱՆԻՄԱՑԻԱ */
+/* ✨ ՓԱՅԼԵՐԻ ԱՆԻՄԱՑԻԱ */
 
-#princess-rain {
+#sparkle-rain {
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -490,56 +593,30 @@ body::before {
   z-index: 100;
 }
 
-.falling-princess {
+.falling-sparkle {
   position: absolute;
-  top: -150px;
-  animation: princessFall linear infinite;
+  top: -50px;
+  font-size: 24px;
+  animation: sparkleFall linear infinite;
   will-change: transform;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
 }
 
-.falling-princess img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(
-    0 4px 8px rgba(119,153,192,.20)
-  );
-  animation: princessSway 5s ease-in-out infinite;
-}
-
-@keyframes princessFall {
-
+@keyframes sparkleFall {
   0% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
     opacity: 0;
   }
-
   10% {
-    opacity: .95;
+    opacity: 1;
   }
-
   85% {
-    opacity: .95;
+    opacity: 1;
   }
-
   100% {
-    transform: translateY(calc(100vh + 200px));
+    transform: translateY(calc(100vh + 100px)) rotate(360deg);
     opacity: 0;
   }
-
-}
-
-@keyframes princessSway {
-
-  0%,100% {
-    transform: translateX(-12px) rotate(-12deg);
-  }
-
-  50% {
-    transform: translateX(12px) rotate(12deg);
-  }
-
 }
 
 /* ԿԱԽԱՐԴԱԿԱՆ ԱՍՏՂԻԿՆԵՐ */
@@ -554,17 +631,14 @@ body::before {
 }
 
 @keyframes sparkle {
-
   0%,100% {
     opacity: .1;
     transform: scale(.5);
   }
-
   50% {
     opacity: .9;
     transform: scale(1.2);
   }
-
 }
 
 /* ԲՈԼՈՐ ՀԱՅԵՐԵՆ ԳՐՈՒԹՅՈՒՆՆԵՐԻ
@@ -598,7 +672,7 @@ body::before {
   }
 
   .invitation {
-    background: rgba(255, 253, 250, 0.68);
+    background: rgba(255, 253, 250, 0.75);
   }
 
   .hero {
@@ -619,6 +693,12 @@ body::before {
 
   .photo-frame::before {
     inset: -5px;
+  }
+
+  .photo-frame::after {
+    font-size: 22px;
+    top: -10px;
+    right: -10px;
   }
 
   .photo-frame img {
@@ -711,15 +791,15 @@ body::before {
     font-size: 19px;
   }
 
-  .falling-princess {
-    max-width: 35px;
+  .falling-sparkle {
+    font-size: 18px;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  #princess-rain,
+  #sparkle-rain,
   .sparkle {
     display: none;
   }
@@ -731,9 +811,9 @@ body::before {
 
 <body>
 
-<!-- ԹԱՓՎՈՂ ԱՐՔԱՅԱԴՈՒՍՏՐԵՐ -->
+<!-- ✨ ՓԱՅԼԵՐԻ ԱՆԻՄԱՑԻԱ -->
 
-<div id="princess-rain" aria-hidden="true"></div>
+<div id="sparkle-rain" aria-hidden="true"></div>
 
 <main class="invitation">
 
@@ -760,7 +840,7 @@ body::before {
         <h1 class="birthday-title" lang="en">
 
           <span class="birthday-name">
-            Syune’s
+            Syune's
           </span>
 
           <span class="birthday-age">
@@ -981,11 +1061,10 @@ body::before {
 
 <script>
 
-/* ՄՈԽՐՈՏԻԿՆԵՐԻ ԱՆԻՄԱՑԻԱ */
+/* ✨ ՓԱՅԼԵՐԻ ԱՆԻՄԱՑԻԱ */
 
-const princessImage = "princess.png";
-
-const rain = document.getElementById("princess-rain");
+const sparkleEmojis = ["✨", "⭐", "🌟", "💫"];
+const rain = document.getElementById("sparkle-rain");
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -993,58 +1072,47 @@ const reducedMotion = window.matchMedia(
 
 const mobile = window.innerWidth <= 600;
 
-const princessCount = mobile ? 9 : 16;
+const sparkleCount = mobile ? 15 : 25;
 
 if (!reducedMotion) {
 
-  for (let i = 0; i < princessCount; i++) {
+  for (let i = 0; i < sparkleCount; i++) {
 
-    const princess = document.createElement("div");
+    const sparkle = document.createElement("div");
 
-    princess.className = "falling-princess";
+    sparkle.className = "falling-sparkle";
 
-    const img = document.createElement("img");
+    sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
 
-    img.src = princessImage;
-    img.alt = "";
-    img.draggable = false;
+    sparkle.style.left =
+      (Math.random() * 100) + "%";
 
-    princess.appendChild(img);
+    sparkle.style.fontSize = (mobile ? 16 : 20) + Math.random() * 15 + "px";
 
-    princess.style.left =
-      (4 + Math.random() * 88) + "%";
+    sparkle.style.animationDuration =
+      (8 + Math.random() * 10) + "s";
 
-    princess.style.width = mobile
-      ? (22 + Math.random() * 13) + "px"
-      : (35 + Math.random() * 30) + "px";
+    sparkle.style.animationDelay =
+      (-Math.random() * 15) + "s";
 
-    princess.style.animationDuration =
-      (15 + Math.random() * 12) + "s";
-
-    princess.style.animationDelay =
-      (-Math.random() * 25) + "s";
-
-    img.style.animationDelay =
-      (-Math.random() * 5) + "s";
-
-    rain.appendChild(princess);
+    rain.appendChild(sparkle);
 
   }
 
 }
 
-/* ՈՍԿԵԳՈՒՅՆ ԱՍՏՂԻԿՆԵՐ */
+/* ԿԱԽԱՐԴԱԿԱՆ ԱՍՏՂԻԿՆԵՐ */
 
 if (!reducedMotion) {
 
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 25; i++) {
 
     const star = document.createElement("span");
 
     star.className = "sparkle";
 
     star.textContent =
-      i % 2 === 0 ? "✧" : "✦";
+      i % 3 === 0 ? "✧" : i % 3 === 1 ? "✦" : "✨";
 
     star.style.left =
       Math.random() * 100 + "%";
